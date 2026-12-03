@@ -2,9 +2,9 @@
 
 Quick search extension for PoE Wiki, PoE2 Wiki, PoEDB.
 
-## v1.2.0
+## v1.2
 
-在 PoEDB 英文詞條頁按下擴充功能圖示，會直接跳到同名的 PoE Wiki 詞條。例如：`https://poedb.tw/us/Dash` → `https://www.poewiki.net/wiki/Dash`。
+在詞條頁點一下擴充功能圖示，即可在 Wiki 和編年史之間雙向切換。支援 PoE 和 PoE 2，從 Wiki 跳到編年史時會開啟繁中詞條。
 
 
 ## v1.1.1
