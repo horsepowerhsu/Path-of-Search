@@ -2,7 +2,7 @@
 
 Quick search extension for PoE Wiki, PoE2 Wiki, PoEDB.
 
-## v1.2
+## v1.2.0
 
 在詞條頁點一下擴充功能圖示，即可在 Wiki 和編年史之間雙向切換。支援 PoE 和 PoE 2，從 Wiki 跳到編年史時會開啟繁中詞條。
 
