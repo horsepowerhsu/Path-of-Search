@@ -5,6 +5,7 @@ const dbDataLoaders = new Map();
 const dbManifestLoaders = new Map();
 const dbManifestRefreshLoaders = new Map();
 const dbWarmupGames = new Set();
+const DB_LANGUAGE_CODES = ['us', 'cn', 'ru', 'pt', 'th', 'fr', 'de', 'sp', 'kr', 'tw', 'jp'];
 
 function getDbHostForGame(game) {
   return game === 'poe2' ? 'https://poe2db.tw' : 'https://poedb.tw';
@@ -46,7 +47,6 @@ function normalizeDbValue(value, fallbackTerm, forcedLang = null) {
   if (!value) return buildDbUrl(fallbackTerm, forcedLang);
 
   const lang = forcedLang || getDbLang(fallbackTerm || '');
-  const langCodes = ['us', 'cn', 'ru', 'pt', 'th', 'fr', 'de', 'sp', 'kr', 'tw', 'jp'];
 
   let url;
   try {
@@ -62,7 +62,7 @@ function normalizeDbValue(value, fallbackTerm, forcedLang = null) {
   const parts = url.pathname.split('/').filter(Boolean);
   if (parts.length === 0) {
     url.pathname = `/${lang}/`;
-  } else if (langCodes.includes(parts[0])) {
+  } else if (DB_LANGUAGE_CODES.includes(parts[0])) {
     parts[0] = lang;
     url.pathname = `/${parts.join('/')}`;
   } else {

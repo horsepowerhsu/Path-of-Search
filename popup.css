@@ -138,6 +138,18 @@ body {
 
 .source-btn:hover { color: var(--gold2); }
 
+.site-jump {
+  width: 100%;
+  margin-bottom: 8px;
+  padding: 8px;
+}
+
+.site-jump-status {
+  margin-bottom: 8px;
+  color: var(--muted);
+  font-size: 12px;
+}
+
 label {
   display: block;
   font-size: 12px;

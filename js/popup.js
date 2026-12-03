@@ -117,3 +117,4 @@ input.addEventListener('focus', () => {
 
 applyState();
 warmAllDbAutocomplete();
+initSiteJump();
