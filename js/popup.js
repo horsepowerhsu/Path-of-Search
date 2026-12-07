@@ -1,5 +1,6 @@
 let debounceTimer = null;
 let suggestionRequestId = 0;
+let hasEditedSearch = false;
 
 function buildUrl(term) {
   const q = encodeURIComponent(term).replace(/%20/g, '+');
@@ -78,17 +79,41 @@ function warmCurrentSource() {
   }
 }
 
-async function prefillFromClipboard() {
+function readClipboardByPasting() {
+  const previousFocus = document.activeElement;
+  const pasteTarget = document.createElement('textarea');
+  pasteTarget.style.cssText = 'position: fixed; left: -9999px;';
+  pasteTarget.tabIndex = -1;
+  document.body.appendChild(pasteTarget);
   try {
-    const clipboardText = (await navigator.clipboard.readText()).trim();
-    if (!clipboardText || input.value) return;
-
-    input.value = clipboardText;
-    input.setSelectionRange(clipboardText.length, clipboardText.length);
-    requestSuggestions(clipboardText);
+    pasteTarget.focus();
+    document.execCommand('paste');
+    return pasteTarget.value;
   } catch (_) {
-    // Clipboard access can be unavailable or denied; manual input still works.
+    return '';
+  } finally {
+    pasteTarget.remove();
+    previousFocus?.focus();
   }
+}
+
+async function prefillFromClipboard() {
+  if (hasEditedSearch || input.value) return;
+
+  let clipboardText;
+  try {
+    clipboardText = await navigator.clipboard.readText();
+  } catch (_) {
+    if (hasEditedSearch || input.value) return;
+    clipboardText = readClipboardByPasting();
+  }
+
+  if (hasEditedSearch || input.value) return;
+  const query = clipboardText.replace(/[\r\n]+/g, ' ').trim();
+  if (!query) return;
+
+  input.value = query;
+  input.setSelectionRange(query.length, query.length);
 }
 
 wikiToggle.addEventListener('change', () => {
@@ -113,7 +138,10 @@ form.addEventListener('submit', e => {
   const term = hasSelectedSuggestion ? suggestions[activeIndex] : input.value;
   search(term);
 });
-input.addEventListener('input', () => requestSuggestions(input.value.trim()));
+input.addEventListener('input', () => {
+  hasEditedSearch = true;
+  requestSuggestions(input.value.trim());
+});
 input.addEventListener('keydown', e => {
   const hasSuggestions = suggestions.length && suggestionBox.classList.contains('show');
   if (e.key === 'Escape') window.close();
@@ -131,5 +159,6 @@ input.addEventListener('focus', () => {
 
 applyState();
 warmAllDbAutocomplete();
-initSiteJump();
-prefillFromClipboard();
+initSiteJump().then(jumped => {
+  if (!jumped) return prefillFromClipboard();
+});

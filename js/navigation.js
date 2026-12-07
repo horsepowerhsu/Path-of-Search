@@ -54,6 +54,7 @@ async function initSiteJump() {
     try {
       await chrome.tabs.update(tab.id, { url: target.url });
       window.close();
+      return true;
     } catch (_) {
       button.disabled = false;
       status.hidden = false;
@@ -63,5 +64,5 @@ async function initSiteJump() {
   button.textContent = target.label;
   button.addEventListener('click', openCounterpart);
   button.hidden = false;
-  await openCounterpart();
+  return openCounterpart();
 }
