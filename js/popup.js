@@ -77,6 +77,20 @@ function warmCurrentSource() {
     warmDbAutocomplete(state.game).catch(() => {});
   }
 }
+
+async function prefillFromClipboard() {
+  try {
+    const clipboardText = (await navigator.clipboard.readText()).trim();
+    if (!clipboardText || input.value) return;
+
+    input.value = clipboardText;
+    input.setSelectionRange(clipboardText.length, clipboardText.length);
+    requestSuggestions(clipboardText);
+  } catch (_) {
+    // Clipboard access can be unavailable or denied; manual input still works.
+  }
+}
+
 wikiToggle.addEventListener('change', () => {
   state.game = wikiToggle.checked ? 'poe2' : 'poe';
   applyState();
@@ -118,3 +132,4 @@ input.addEventListener('focus', () => {
 applyState();
 warmAllDbAutocomplete();
 initSiteJump();
+prefillFromClipboard();
